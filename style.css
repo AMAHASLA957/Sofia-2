@@ -1,53 +1,41 @@
-/* ====== БАЗОВЫЕ СТИЛИ ====== */
-* {margin:0; padding:0; box-sizing:border-box;}
-body{font-family:"Poppins",sans-serif; line-height:1.6; scroll-behavior:smooth; background:#f8f8f8; color:#333;}
-a{text-decoration:none; color:inherit;}
-h2{margin-bottom:40px;}
-
-/* ====== ГЛАВНЫЙ ЭКРАН ====== */
-.hero{background:linear-gradient(rgba(0,0,0,0.4),rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1500&q=80') center/cover no-repeat; color:#fff; text-align:center; padding:120px 20px; background-size:200% 200%; animation:backgroundShift 20s ease infinite;}
-.hero-content{max-width:700px; margin:0 auto;}
-.hero h1{font-size:3rem; margin-bottom:15px; text-transform:uppercase; letter-spacing:2px;}
+body {margin:0; font-family:"Poppins",sans-serif; background:#f5f5f5; color:#333;}
+.hero {height:100vh; background-size:cover; background-position:center; display:flex; justify-content:center; align-items:center; text-align:center; color:white;}
+.hero h1{font-size:3rem; margin-bottom:15px;}
 .hero p{font-size:1.2rem; margin-bottom:25px;}
-.btn{display:inline-block; background-color:#ff7e00; color:white; padding:12px 30px; border-radius:30px; font-weight:600; transition:0.3s;}
-.btn:hover{background-color:#ff9f33; transform:translateY(-3px);}
+.btn{display:inline-block; background:#ff7e00; color:#fff; padding:12px 30px; border-radius:30px; font-weight:600; text-decoration:none; transition:0.3s; cursor:pointer; animation:glow 2s ease-in-out infinite;}
+.btn:hover{transform:translateY(-3px); box-shadow:0 0 20px #ff7e00,0 0 30px #ffa533;}
+@keyframes glow{0%,100%{box-shadow:0 0 10px #ff7e00,0 0 20px #ffa533;}50%{box-shadow:0 0 20px #ff7e00,0 0 35px #ffa533;}}
 
-/* ====== НАШИ УСЛУГИ ====== */
-.services{padding:80px 20px; background:#fff; text-align:center; background-size:200% 200%; animation:backgroundShift 20s ease infinite;}
-.services-container{display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:25px; max-width:1000px; margin:0 auto;}
-.service-card{background:#fdfdfd; padding:25px; border-radius:15px; box-shadow:0 4px 15px rgba(0,0,0,0.08); transition:0.3s;}
-.service-card:hover{transform:translateY(-5px); box-shadow:0 8px 20px rgba(0,0,0,0.12);}
-.service-card h3{color:#ff7e00; margin-bottom:10px;}
+/* Услуги */
+.services{padding:60px 20px;text-align:center;background-color:#faf5ff;}
+.services h2{font-size:2em;margin-bottom:30px;color:#4a148c;}
+.services-container{display:flex; flex-wrap:wrap; justify-content:center; gap:20px;}
+.service-card{background:white; border-radius:15px; box-shadow:0 5px 20px rgba(0,0,0,0.1); padding:25px; max-width:300px; cursor:pointer; transition:transform 0.3s, box-shadow 0.3s; animation:pulse 3s ease-in-out infinite;}
+.service-card:hover{transform:scale(1.05); background:linear-gradient(135deg,#ede7f6,#f3e5f5); box-shadow:0 10px 25px rgba(0,0,0,0.15);}
+@keyframes pulse{0%,100%{transform:scale(1); box-shadow:0 5px 20px rgba(0,0,0,0.1);}50%{transform:scale(1.02); box-shadow:0 10px 25px rgba(0,0,0,0.15);}}
 
-/* ====== ФОРМА ====== */
-.request{padding:80px 20px; background:linear-gradient(135deg,#ff7e00,#ffa533); color:#fff; text-align:center; background-size:200% 200%; animation:backgroundShift 20s ease infinite;}
-form{max-width:600px; margin:0 auto; background:white; padding:30px; border-radius:20px; box-shadow:0 5px 20px rgba(0,0,0,0.1);}
-.input-group{position:relative; margin-bottom:25px;}
-.input-group input, .input-group textarea{width:100%; padding:12px 15px; border:2px solid #ddd; border-radius:10px; outline:none; transition:0.3s; font-size:1rem;}
-.input-group input:focus, .input-group textarea:focus{border-color:#ff7e00;}
-label{position:absolute; left:15px; top:12px; color:#aaa; transition:0.2s ease; pointer-events:none;}
-input:focus + label, input:not(:placeholder-shown) + label, textarea:focus + label, textarea:not(:placeholder-shown) + label{top:-10px; left:10px; font-size:0.8rem; color:#ff7e00; background:white; padding:0 5px;}
+/* Форма */
+form{max-width:500px;margin:0 auto;background:#fff; padding:30px;border-radius:15px; box-shadow:0 5px 25px rgba(0,0,0,0.1);}
+.input-group{position:relative; margin-bottom:20px;}
+input,textarea{width:100%;padding:10px; border:1px solid #ccc; border-radius:8px; outline:none;}
+label{position:absolute; left:15px; top:10px; color:#aaa; pointer-events:none; transition:0.3s;}
+input:focus+label,input:valid+label,textarea:focus+label,textarea:valid+label{top:-12px;font-size:0.8em;color:#4a148c;}
 
-/* ====== КОНТАКТЫ ====== */
-.contacts{padding:80px 20px; background:#fff; text-align:center; background-size:200% 200%; animation:backgroundShift 20s ease infinite;}
-.contacts-container{display:flex; flex-wrap:wrap; gap:30px; max-width:1000px; margin:0 auto; justify-content:center; align-items:flex-start;}
-.contact-info{flex:1; min-width:280px; text-align:left;}
-.contact-info p{margin-bottom:12px; font-size:1.05rem;}
-.contact-info a{color:#ff7e00;}
-.contact-map{flex:1; min-width:280px;}
+/* Модалка */
+.modal{display:none; position:fixed; z-index:1000; left:0; top:0; width:100%; height:100%; overflow-y:auto;}
+.modal.show .modal-content{transform:translateY(0); opacity:1;}
+.modal-content{background:white; margin:10% auto; padding:30px; border-radius:20px; width:90%; max-width:500px; text-align:center; box-shadow:0 8px 25px rgba(0,0,0,0.3); transform:translateY(50px); opacity:0; transition:transform 0.5s ease, opacity 0.5s ease;}
+.close{color:#666; float:right; font-size:28px; cursor:pointer;}
+.close:hover{color:#000;}
 
-/* ====== ПОДВАЛ ====== */
-footer{background:#111; color:#aaa; text-align:center; padding:25px; font-size:0.9rem;}
+/* Форма в модалке */
+.modal-form{margin-top:20px; display:flex; flex-direction:column; gap:15px;}
+.modal-form input, .modal-form textarea{padding:10px; border:1px solid #ccc; border-radius:8px; outline:none;}
+.modal-form button{padding:12px; border-radius:30px; background:#ff7e00; color:#fff; font-weight:600; border:none; cursor:pointer; transition:0.3s; animation:glow 2s ease-in-out infinite;}
+.modal-form button:hover{transform:translateY(-3px); box-shadow:0 0 20px #ff7e00,0 0 30px #ffa533;}
 
-/* ====== АДАПТИВ ====== */
-@media(max-width:768px){.hero h1{font-size:2.2rem}.hero p{font-size:1rem}form{padding:20px}.services-container,.contacts-container{flex-direction:column}.btn{padding:10px 25px;}}
+/* Размытие фона */
+.blur-background{filter:blur(5px); transition:filter 0.3s ease; pointer-events:none;}
 
-/* ====== ПАРАЛЛАКС-ФОН ====== */
-@keyframes backgroundShift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
-
-/* ====== АНИМАЦИЯ ПРИ ПРОКРУТКЕ ====== */
-.animate,.animate-item{opacity:0; transform:translateY(40px) scale(0.95); transition:opacity 0.8s ease, transform 0.8s ease; will-change:opacity,transform;}
-.animate.visible,.animate-item.visible{opacity:1; transform:translateY(0) scale(1);}
-.animate-item:nth-child(1){transition-delay:0.1s;}
-.animate-item:nth-child(2){transition-delay:0.3s;}
-.animate-item:nth-child(3){transition-delay:0.5s;}
+/* Адаптив */
+@media(max-width:768px){.hero h1{font-size:2rem;}.hero p{font-size:1rem;}.services-container{flex-direction:column; align-items:center;}}

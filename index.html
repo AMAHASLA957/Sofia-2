@@ -1,48 +1,47 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Мелочи Уюта</title>
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Мелочи Уюта – Лила</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <!-- ====== ГЛАВНЫЙ ЭКРАН ====== -->
-  <header class="hero animate"
-  style="background-image: linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.4)),
-  url('https://images.unsplash.com/photo-1605300802251-60a4c1450a4e?auto=format&fit=crop&w=1500&q=80');">
-  <div class="hero-content animate-item">
-    <h1>Психологическая игра “Лила”</h1>
-    <p>Погружение в осознанность, самопознание и ответы через древнюю игру</p>
-    <a href="#request" class="btn animate-item">Записаться на игру</a>
-  </div>
-</header>
+<div id="mainContent">
 
+  <!-- HERO -->
+  <header class="hero" style="background-image: linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.4)), url('https://yellowstonehotspringsmt.com/wp-content/uploads/2025/02/hot-springs-painting.jpg');">
+    <div class="hero-content">
+      <h1>Психологическая игра “Лила”</h1>
+      <p>Погружение в осознанность и самопознание через древнюю игру</p>
+      <a href="#request" class="btn">Записаться на игру</a>
+    </div>
+  </header>
 
-  <!-- ====== НАШИ УСЛУГИ ====== -->
-  <section id="services" class="services animate">
+  <!-- Наши услуги -->
+  <section class="services" id="services">
     <h2>Наши услуги</h2>
     <div class="services-container">
-      <div class="service-card animate-item">
-        <h3>Ремонт и обслуживание</h3>
-        <p>Быстро, качественно и с гарантией. Мы выполняем ремонт любой сложности — от мелких до капитальных работ.</p>
+      <div class="service-card" onclick="openService('lila')">
+        <h3>Игра “Лила”</h3>
+        <p>Психологическая трансформационная игра для осознания и внутреннего роста</p>
       </div>
-      <div class="service-card animate-item">
-        <h3>Доставка и установка</h3>
-        <p>Привезём, установим и проверим всё на месте. Без хлопот и лишних забот для клиента.</p>
+      <div class="service-card" onclick="openService('consult')">
+        <h3>Индивидуальная консультация</h3>
+        <p>Персональная работа с психологом для глубокого разбора ситуации</p>
       </div>
-      <div class="service-card animate-item">
-        <h3>Консультации и подбор</h3>
-        <p>Поможем подобрать лучшее решение под ваш запрос и бюджет. Индивидуальный подход к каждому клиенту.</p>
+      <div class="service-card" onclick="openService('group')">
+        <h3>Групповая сессия</h3>
+        <p>Совместная проработка в команде для нового опыта</p>
       </div>
     </div>
   </section>
 
-  <!-- ====== ФОРМА ====== -->
-  <section id="request" class="request animate">
+  <!-- Форма заявки на странице -->
+  <section id="request">
     <h2>Оставьте заявку</h2>
-    <form class="animate-item" action="https://formspree.io/f/xyzabcde" method="POST">
+    <form action="https://formspree.io/f/xyzabcde" method="POST" id="requestForm">
       <div class="input-group">
         <input type="text" name="name" required placeholder=" ">
         <label for="name">Ваше имя</label>
@@ -55,47 +54,94 @@
         <textarea name="message" rows="4" required placeholder=" "></textarea>
         <label for="message">Сообщение</label>
       </div>
+      <input type="hidden" name="service" id="selectedService">
       <input type="hidden" name="_next" value="thankyou.html">
       <input type="hidden" name="_captcha" value="false">
-      <button type="submit" class="btn animate-item">Отправить заявку</button>
+      <button type="submit" class="btn">Отправить заявку</button>
     </form>
   </section>
 
-  <!-- ====== КОНТАКТЫ ====== -->
-  <section id="contacts" class="contacts animate">
-    <h2>Контакты</h2>
-    <div class="contacts-container">
-      <div class="contact-info animate-item">
-        <p><strong>📍 Адрес:</strong> г. Киев, ул. Центральная, 10</p>
-        <p><strong>📞 Телефон:</strong> <a href="tel:+380971234567">+38 (097) 123-45-67</a></p>
-        <p><strong>✉️ Email:</strong> <a href="mailto:info@melouchiuyuta.com">info@melouchiuyuta.com</a></p>
-        <p><strong>🕒 График:</strong> Пн–Сб: 09:00–19:00</p>
-      </div>
-      <div class="contact-map animate-item">
-        <iframe 
-          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2539.6482521060653!2d30.523400315731!3d50.4501008794749!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x40d4ce5f0a6d4b9b%3A0x9e4a3a4ef7ef7a!2z0JrQvtC80L7RgNC-0LrQsA!5e0!3m2!1sru!2sua!4v1695999999999"
-          width="100%" height="300" style="border:0; border-radius:15px;" allowfullscreen="" loading="lazy">
-        </iframe>
-      </div>
-    </div>
-  </section>
+</div> <!-- /mainContent -->
 
-  <!-- ====== ПОДВАЛ ====== -->
-  <footer>
-    <p>© 2025 Мелочи Уюта. Все права защищены.</p>
-  </footer>
+<!-- Модалка -->
+<div id="serviceModal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeService()">&times;</span>
+    <h3 id="serviceTitle"></h3>
+    <p id="serviceDescription"></p>
 
-  <!-- ====== АНИМАЦИЯ ====== -->
-  <script>
-    const elements = document.querySelectorAll('.animate, .animate-item');
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if(entry.isIntersecting){
-          entry.target.classList.add('visible');
-        }
-      });
-    }, { threshold: 0.15 });
-    elements.forEach(el => observer.observe(el));
-  </script>
+    <!-- Форма внутри модалки -->
+    <form id="modalForm" action="https://formspree.io/f/xyzabcde" method="POST" class="modal-form">
+      <input type="text" name="name" required placeholder="Ваше имя">
+      <input type="email" name="email" required placeholder="Ваш Email">
+      <textarea name="message" rows="3" placeholder="Сообщение"></textarea>
+      <input type="hidden" name="service" id="modalSelectedService">
+      <input type="hidden" name="_next" value="thankyou.html">
+      <input type="hidden" name="_captcha" value="false">
+      <button type="submit" class="btn">Отправить заявку</button>
+    </form>
+  </div>
+</div>
+
+<!-- Скрипт модалки и отправки формы -->
+<script>
+function openService(type) {
+  const modal = document.getElementById('serviceModal');
+  const title = document.getElementById('serviceTitle');
+  const desc = document.getElementById('serviceDescription');
+  const serviceInputMain = document.getElementById('selectedService');
+  const serviceInputModal = document.getElementById('modalSelectedService');
+  const bodyContent = document.getElementById('mainContent');
+
+  const services = {
+    lila: { title: 'Игра “Лила”', desc: 'Погружение в древнюю философскую игру, раскрывающую жизненные уроки и направления роста.' },
+    consult: { title: 'Индивидуальная консультация', desc: 'Работа один на один с психологом для анализа внутреннего состояния и поиска решений.' },
+    group: { title: 'Групповая сессия', desc: 'Совместная проработка в команде — энергия группы усиливает эффект осознания.' }
+  };
+
+  title.textContent = services[type].title;
+  desc.textContent = services[type].desc;
+  serviceInputMain.value = services[type].title;
+  serviceInputModal.value = services[type].title;
+
+  bodyContent.classList.add('blur-background');
+  modal.style.display = 'block';
+  setTimeout(() => modal.classList.add('show'), 10);
+}
+
+function closeService() {
+  const modal = document.getElementById('serviceModal');
+  const bodyContent = document.getElementById('mainContent');
+
+  modal.classList.remove('show');
+  bodyContent.classList.remove('blur-background');
+  setTimeout(() => { modal.style.display = 'none'; }, 500);
+}
+
+window.onclick = function(event) {
+  const modal = document.getElementById('serviceModal');
+  if (event.target === modal) closeService();
+};
+
+// Отправка формы в модалке
+document.getElementById('modalForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  const form = e.target;
+
+  fetch(form.action, {
+    method:'POST',
+    body: new FormData(form),
+    headers:{'Accept':'application/json'}
+  })
+  .then(response=>{
+    if(response.ok){
+      closeService();
+      setTimeout(()=> window.location.href="thankyou.html", 500);
+    } else alert("Ошибка отправки. Попробуйте ещё раз.");
+  })
+  .catch(()=> alert("Ошибка сети. Попробуйте ещё раз."));
+});
+</script>
+
 </body>
 </html>
